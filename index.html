@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Noir Studio — Briefing & Entrega</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=DM+Mono:wght@300;400&display=swap');
+
+  :root {
+    --black: #0a0a0a;
+    --surface: #111111;
+    --surface2: #1a1a1a;
+    --border: #2a2a2a;
+    --border-light: #333;
+    --gold: #c9a84c;
+    --gold-dim: #8a6e30;
+    --white: #f0ece4;
+    --white-dim: #888;
+    --white-muted: #555;
+    --red: #c0392b;
+    --green: #27ae60;
+    --orange: #e67e22;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Mono', monospace;
+    font-weight: 300;
+    font-size: 13px;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px 40px;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    background: var(--black);
+    z-index: 100;
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 300;
+    letter-spacing: 0.3em;
+    color: var(--white);
+    text-transform: uppercase;
+  }
+
+  .nav-logo span { color: var(--gold); }
+
+  .nav-tabs { display: flex; gap: 0; }
+
+  .nav-tab {
+    padding: 8px 20px;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border: 1px solid transparent;
+    color: var(--white-dim);
+    transition: all 0.2s;
+    background: none;
+  }
+
+  .nav-tab:hover { color: var(--white); border-color: var(--border-light); }
+  .nav-tab.active { color: var(--gold); border-color: var(--gold); background: rgba(201,168,76,0.06); }
+
+  /* VIEWS */
+  .view { display: none; padding: 40px; max-width: 1100px; margin: 0 auto; }
+  .view.active { display: block; }
+
+  /* PAGE HEADER */
+  .page-header { margin-bottom: 48px; }
+  .page-header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px;
+    font-weight: 300;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .page-header p { color: var(--white-dim); font-size: 12px; letter-spacing: 0.05em; }
+
+  /* BRIEFING FORM */
+  .form-grid { display: grid; gap: 32px; }
+
+  .form-section {
+    border: 1px solid var(--border);
+    padding: 28px;
+    position: relative;
+  }
+
+  .form-section::before {
+    content: attr(data-step);
+    position: absolute;
+    top: -1px;
+    left: 28px;
+    background: var(--gold);
+    color: var(--black);
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    padding: 3px 10px;
+    font-weight: 400;
+  }
+
+  .form-section h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 300;
+    margin-bottom: 20px;
+    margin-top: 8px;
+    color: var(--white);
+  }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+  .form-row.full { grid-template-columns: 1fr; }
+  .form-row.thirds { grid-template-columns: 1fr 1fr 1fr; }
+
+  .field { display: flex; flex-direction: column; gap: 6px; }
+
+  label {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--white-dim);
+  }
+
+  input, select, textarea {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--white);
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    font-weight: 300;
+    padding: 11px 14px;
+    outline: none;
+    transition: border-color 0.2s;
+    width: 100%;
+    -webkit-appearance: none;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--gold);
+  }
+
+  input::placeholder, textarea::placeholder { color: var(--white-muted); }
+
+  textarea { resize: vertical; min-height: 90px; line-height: 1.6; }
+
+  select option { background: var(--surface2); }
+
+  .radio-group { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+  .radio-opt {
+    padding: 7px 14px;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    color: var(--white-dim);
+    transition: all 0.15s;
+    user-select: none;
+  }
+  .radio-opt:hover { border-color: var(--gold-dim); color: var(--white); }
+  .radio-opt.selected { border-color: var(--gold); color: var(--gold); background: rgba(201,168,76,0.08); }
+
+  .hint { font-size: 10px; color: var(--white-muted); margin-top: 4px; letter-spacing: 0.03em; }
+
+  /* PLANO SELECTOR */
+  .plano-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .plano-card {
+    border: 1px solid var(--border);
+    padding: 18px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .plano-card:hover { border-color: var(--gold-dim); }
+  .plano-card.selected { border-color: var(--gold); background: rgba(201,168,76,0.05); }
+  .plano-card .plano-name { font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--white-dim); margin-bottom: 4px; }
+  .plano-card.selected .plano-name { color: var(--gold); }
+  .plano-card .plano-price { font-family: 'Cormorant Garamond', serif; font-size: 22px; color: var(--white); }
+  .plano-card .plano-desc { font-size: 10px; color: var(--white-muted); margin-top: 6px; line-height: 1.5; }
+
+  /* SUBMIT */
+  .btn-primary {
+    background: var(--gold);
+    color: var(--black);
+    border: none;
+    padding: 14px 36px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: opacity 0.2s;
+    font-weight: 400;
+    margin-top: 8px;
+  }
+  .btn-primary:hover { opacity: 0.85; }
+
+  .btn-ghost {
+    background: none;
+    color: var(--white-dim);
+    border: 1px solid var(--border);
+    padding: 12px 28px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-ghost:hover { border-color: var(--gold-dim); color: var(--white); }
+
+  .form-actions { display: flex; gap: 12px; align-items: center; padding-top: 16px; }
+
+  /* SUCCESS STATE */
+  .success-banner {
+    display: none;
+    border: 1px solid var(--gold);
+    background: rgba(201,168,76,0.06);
+    padding: 24px 28px;
+    margin-bottom: 32px;
+  }
+  .success-banner.show { display: flex; align-items: center; gap: 16px; }
+  .success-banner .check { color: var(--gold); font-size: 24px; }
+  .success-banner p { font-size: 12px; line-height: 1.6; }
+  .success-banner strong { color: var(--gold); }
+
+  /* PIPELINE VIEW */
+  .pipeline-header {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+
+  .stat-card {
+    border: 1px solid var(--border);
+    padding: 20px;
+  }
+  .stat-card .stat-label { font-size: 10px; letter-spacing: 0.12em; color: var(--white-dim); text-transform: uppercase; margin-bottom: 8px; }
+  .stat-card .stat-value { font-family: 'Cormorant Garamond', serif; font-size: 36px; font-weight: 300; line-height: 1; }
+  .stat-card .stat-value.gold { color: var(--gold); }
+  .stat-card .stat-sub { font-size: 10px; color: var(--white-muted); margin-top: 4px; }
+
+  /* JOBS TABLE */
+  .table-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+  .table-header h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 300;
+  }
+
+  .filter-row { display: flex; gap: 8px; }
+  .filter-btn {
+    padding: 6px 14px;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border: 1px solid var(--border);
+    background: none;
+    color: var(--white-dim);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .filter-btn:hover { color: var(--white); border-color: var(--border-light); }
+  .filter-btn.active { color: var(--gold); border-color: var(--gold); }
+
+  .jobs-list { display: flex; flex-direction: column; gap: 2px; }
+
+  .job-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1.5fr 1fr auto;
+    gap: 16px;
+    align-items: center;
+    padding: 16px 20px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    transition: border-color 0.15s;
+    cursor: pointer;
+  }
+  .job-row:hover { border-color: var(--border-light); }
+
+  .job-row.header-row {
+    background: var(--surface2);
+    cursor: default;
+    padding: 10px 20px;
+  }
+  .job-row.header-row:hover { border-color: var(--border); }
+
+  .col-label { font-size: 9px; letter-spacing: 0.15em; color: var(--white-muted); text-transform: uppercase; }
+
+  .job-brand { font-size: 13px; color: var(--white); }
+  .job-brand small { display: block; font-size: 10px; color: var(--white-muted); margin-top: 2px; }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border: 1px solid;
+  }
+
+  .badge-briefing { border-color: #3498db; color: #3498db; }
+  .badge-producao { border-color: var(--orange); color: var(--orange); }
+  .badge-revisao { border-color: #9b59b6; color: #9b59b6; }
+  .badge-entregue { border-color: var(--green); color: var(--green); }
+  .badge-atrasado { border-color: var(--red); color: var(--red); }
+
+  .deadline { font-size: 12px; }
+  .deadline.urgent { color: var(--red); }
+  .deadline.ok { color: var(--white-dim); }
+
+  .progress-bar { background: var(--surface2); height: 3px; margin-top: 4px; }
+  .progress-fill { height: 100%; background: var(--gold); transition: width 0.3s; }
+
+  .job-actions { display: flex; gap: 6px; }
+  .action-btn {
+    padding: 5px 10px;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border: 1px solid var(--border);
+    background: none;
+    color: var(--white-dim);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .action-btn:hover { border-color: var(--gold-dim); color: var(--gold); }
+
+  /* MODAL */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: var(--surface);
+    border: 1px solid var(--border-light);
+    padding: 36px;
+    width: 100%;
+    max-width: 560px;
+    max-height: 80vh;
+    overflow-y: auto;
+    position: relative;
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 16px;
+    right: 20px;
+    background: none;
+    border: none;
+    color: var(--white-muted);
+    font-size: 20px;
+    cursor: pointer;
+    line-height: 1;
+  }
+  .modal-close:hover { color: var(--white); }
+
+  .modal h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 300;
+    margin-bottom: 20px;
+  }
+
+  .modal-detail { display: flex; flex-direction: column; gap: 12px; }
+  .detail-row { display: flex; gap: 16px; align-items: flex-start; }
+  .detail-key { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--white-muted); min-width: 120px; padding-top: 2px; }
+  .detail-val { font-size: 12px; color: var(--white); line-height: 1.6; flex: 1; }
+
+  .divider { height: 1px; background: var(--border); margin: 16px 0; }
+
+  .status-steps { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+  .step-item {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .step-item:hover { border-color: var(--gold-dim); }
+  .step-item.done { border-color: var(--green); background: rgba(39,174,96,0.05); }
+  .step-item.current { border-color: var(--gold); background: rgba(201,168,76,0.05); }
+  .step-dot {
+    width: 8px; height: 8px;
+    border: 1px solid var(--white-muted);
+    flex-shrink: 0;
+  }
+  .step-item.done .step-dot { background: var(--green); border-color: var(--green); }
+  .step-item.current .step-dot { background: var(--gold); border-color: var(--gold); }
+  .step-label { font-size: 11px; letter-spacing: 0.05em; flex: 1; }
+  .step-item.done .step-label { color: var(--white-dim); text-decoration: line-through; }
+
+  .link-field {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .link-field input { flex: 1; }
+
+  /* CHECKLIST VIEW */
+  .checklist-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+
+  .checklist-card {
+    border: 1px solid var(--border);
+    padding: 24px;
+  }
+  .checklist-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 300;
+    margin-bottom: 16px;
+    color: var(--gold);
+  }
+
+  .check-item {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+  }
+  .check-item:last-child { border-bottom: none; }
+
+  .check-box {
+    width: 14px; height: 14px;
+    border: 1px solid var(--border-light);
+    flex-shrink: 0;
+    margin-top: 1px;
+    transition: all 0.15s;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 9px;
+  }
+  .check-item.checked .check-box { background: var(--gold); border-color: var(--gold); color: var(--black); }
+  .check-item.checked .check-text { color: var(--white-muted); text-decoration: line-through; }
+
+  .check-text { font-size: 12px; line-height: 1.5; }
+
+  .section-divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 40px 0;
+  }
+
+  .empty-state {
+    padding: 48px;
+    text-align: center;
+    border: 1px dashed var(--border);
+    color: var(--white-muted);
+    font-size: 12px;
+    line-height: 1.8;
+  }
+
+  @media (max-width: 768px) {
+    .nav { padding: 16px 20px; }
+    .view { padding: 20px; }
+    .form-row { grid-template-columns: 1fr; }
+    .form-row.thirds { grid-template-columns: 1fr; }
+    .plano-grid { grid-template-columns: 1fr; }
+    .pipeline-header { grid-template-columns: 1fr 1fr; }
+    .job-row { grid-template-columns: 1fr auto; }
+    .job-row .col-label { display: none; }
+    .checklist-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-logo">NOIR <span>◆</span> STUDIO</div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="switchView('briefing')">Briefing</button>
+    <button class="nav-tab" onclick="switchView('pipeline')">Pipeline</button>
+    <button class="nav-tab" onclick="switchView('checklist')">Operação</button>
+  </div>
+</nav>
+
+<!-- ===================== VIEW: BRIEFING ===================== -->
+<div class="view active" id="view-briefing">
+  <div class="page-header">
+    <h1>Novo Briefing</h1>
+    <p>Preencha após o fechamento do contrato. Disparo de onboarding automático ao salvar.</p>
+  </div>
+
+  <div class="success-banner" id="success-banner">
+    <div class="check">◆</div>
+    <p><strong>Briefing registrado.</strong> Cliente adicionado ao pipeline. Prazo de entrega calculado automaticamente. Checklist de onboarding ativada.</p>
+  </div>
+
+  <div class="form-grid">
+
+    <div class="form-section" data-step="ETAPA 01 — CLIENTE">
+      <h3>Identificação</h3>
+      <div class="form-row">
+        <div class="field">
+          <label>Nome da marca</label>
+          <input type="text" id="f-marca" placeholder="Ex: VANCE Watches">
+        </div>
+        <div class="field">
+          <label>Responsável</label>
+          <input type="text" id="f-responsavel" placeholder="Nome do contato">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label>WhatsApp</label>
+          <input type="text" id="f-whatsapp" placeholder="+55 21 99999-0000">
+        </div>
+        <div class="field">
+          <label>Instagram da marca</label>
+          <input type="text" id="f-instagram" placeholder="@marca">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label>Nicho</label>
+          <select id="f-nicho">
+            <option value="">Selecione</option>
+            <option>Streetwear</option>
+            <option>Eyewear</option>
+            <option>Watches & Acessórios</option>
+            <option>Lifestyle Masculino</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Canal principal de venda</label>
+          <select id="f-canal">
+            <option value="">Selecione</option>
+            <option>Instagram</option>
+            <option>E-commerce próprio</option>
+            <option>Marketplace (Shopee, ML)</option>
+            <option>Loja física</option>
+            <option>Multi-canal</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-section" data-step="ETAPA 02 — PLANO">
+      <h3>Plano Contratado</h3>
+      <div class="plano-grid">
+        <div class="plano-card" onclick="selectPlano(this, 'essential')">
+          <div class="plano-name">Essential</div>
+          <div class="plano-price">R$1.800</div>
+          <div class="plano-desc">8 imagens · 1 revisão · 7 dias úteis</div>
+        </div>
+        <div class="plano-card" onclick="selectPlano(this, 'brand')">
+          <div class="plano-name">Brand</div>
+          <div class="plano-price">R$3.500</div>
+          <div class="plano-desc">20 imagens · 2 revisões · 5 dias úteis</div>
+        </div>
+        <div class="plano-card" onclick="selectPlano(this, 'authority')">
+          <div class="plano-name">Visual Authority</div>
+          <div class="plano-price">R$5.500</div>
+          <div class="plano-desc">40 imagens + vídeo · ilimitado · 3 dias úteis</div>
+        </div>
+      </div>
+      <input type="hidden" id="f-plano" value="">
+
+      <div style="margin-top:16px;">
+        <div class="form-row">
+          <div class="field">
+            <label>Data de início do ciclo</label>
+            <input type="date" id="f-inicio">
+          </div>
+          <div class="field">
+            <label>Ciclo nº</label>
+            <input type="number" id="f-ciclo" placeholder="1" min="1" value="1">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-section" data-step="ETAPA 03 — VISUAL">
+      <h3>Direção Visual</h3>
+      <div class="form-row full">
+        <div class="field">
+          <label>Estilo visual predominante</label>
+          <div class="radio-group" id="rg-estilo">
+            <div class="radio-opt" onclick="toggleRadio(this, 'rg-estilo')">Dark / Editorial</div>
+            <div class="radio-opt" onclick="toggleRadio(this, 'rg-estilo')">Minimalista</div>
+            <div class="radio-opt" onclick="toggleRadio(this, 'rg-estilo')">Urbano / Street</div>
+            <div class="radio-opt" onclick="toggleRadio(this, 'rg-estilo')">Luxo / Premium</div>
+            <div class="radio-opt" onclick="toggleRadio(this, 'rg-estilo')">Raw / Textura</div>
+            <div class="radio-opt" onclick="toggleRadio(this, 'rg-estilo')">Alto Contraste</div>
+          </div>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label>Paleta de cores da marca</label>
+          <input type="text" id="f-cores" placeholder="Ex: preto, dourado, off-white">
+        </div>
+        <div class="field">
+          <label>Fundo preferido</label>
+          <select id="f-fundo">
+            <option value="">Sem preferência</option>
+            <option>Preto puro</option>
+            <option>Textura escura</option>
+            <option>Concreto / industrial</option>
+            <option>Neutro claro</option>
+            <option>Gradiente</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row full">
+        <div class="field">
+          <label>Referências visuais (links ou @contas)</label>
+          <textarea id="f-referencias" placeholder="Cole links do Pinterest, Instagram ou descreva referências"></textarea>
+          <p class="hint">Quanto mais específico, mais precisa a entrega.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-section" data-step="ETAPA 04 — PRODUTO">
+      <h3>Produto & Conteúdo</h3>
+      <div class="form-row">
+        <div class="field">
+          <label>Produtos neste ciclo</label>
+          <input type="text" id="f-produtos" placeholder="Ex: 3 relógios, 2 óculos">
+        </div>
+        <div class="field">
+          <label>Formato de uso principal</label>
+          <select id="f-formato">
+            <option value="">Selecione</option>
+            <option>Feed Instagram (quadrado)</option>
+            <option>Stories / Reels (vertical)</option>
+            <option>E-commerce (16:9)</option>
+            <option>Multi-formato</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row full">
+        <div class="field">
+          <label>Objetivo principal das imagens</label>
+          <div class="radio-group" id="rg-objetivo">
+            <div class="radio-opt" onclick="toggleRadio(this, 'rg-objetivo')">Venda direta</div>
+            <div class="radio-opt" onclick="toggleRadio(this, 'rg-objetivo')">Branding / Presença</div>
+            <div class="radio-opt" onclick="toggleRadio(this, 'rg-objetivo')">Lançamento</div>
+            <div class="radio-opt" onclick="toggleRadio(this, 'rg-objetivo')">Campanha sazonal</div>
+          </div>
+        </div>
+      </div>
+      <div class="form-row full">
+        <div class="field">
+          <label>O que deve ser evitado</label>
+          <textarea id="f-evitar" placeholder="Cores, estilos, elementos que não combinam com a marca..."></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-section" data-step="ETAPA 05 — ENTREGA">
+      <h3>Entrega & Comunicação</h3>
+      <div class="form-row">
+        <div class="field">
+          <label>Canal de entrega preferido</label>
+          <select id="f-entrega-canal">
+            <option>Google Drive (pasta compartilhada)</option>
+            <option>Frame.io</option>
+            <option>WeTransfer</option>
+            <option>WhatsApp (arquivos pequenos)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>E-mail para envio de arquivos</label>
+          <input type="email" id="f-email" placeholder="contato@marca.com">
+        </div>
+      </div>
+      <div class="form-row full">
+        <div class="field">
+          <label>Observações adicionais</label>
+          <textarea id="f-obs" placeholder="Qualquer informação relevante que não se encaixa nos campos acima..."></textarea>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="form-actions">
+    <button class="btn-primary" onclick="saveBriefing()">◆ Registrar Briefing</button>
+    <button class="btn-ghost" onclick="clearForm()">Limpar</button>
+  </div>
+</div>
+
+<!-- ===================== VIEW: PIPELINE ===================== -->
+<div class="view" id="view-pipeline">
+  <div class="page-header">
+    <h1>Pipeline de Entregas</h1>
+    <p>Todos os jobs ativos. Clique em um job para gerenciar status e entrega.</p>
+  </div>
+
+  <div class="pipeline-header" id="pipeline-stats">
+    <div class="stat-card">
+      <div class="stat-label">Jobs ativos</div>
+      <div class="stat-value gold" id="stat-ativos">0</div>
+      <div class="stat-sub">em produção</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Receita mês</div>
+      <div class="stat-value" id="stat-receita">R$0</div>
+      <div class="stat-sub">recorrente confirmada</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Entregas hoje</div>
+      <div class="stat-value" id="stat-hoje">0</div>
+      <div class="stat-sub">prazo até 18h</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Atrasados</div>
+      <div class="stat-value" id="stat-atrasados" style="color: var(--red);">0</div>
+      <div class="stat-sub">ação imediata</div>
+    </div>
+  </div>
+
+  <div class="table-header">
+    <h2>Jobs</h2>
+    <div class="filter-row">
+      <button class="filter-btn active" onclick="filterJobs('all', this)">Todos</button>
+      <button class="filter-btn" onclick="filterJobs('briefing', this)">Briefing</button>
+      <button class="filter-btn" onclick="filterJobs('producao', this)">Produção</button>
+      <button class="filter-btn" onclick="filterJobs('revisao', this)">Revisão</button>
+      <button class="filter-btn" onclick="filterJobs('entregue', this)">Entregue</button>
+    </div>
+  </div>
+
+  <div class="jobs-list">
+    <div class="job-row header-row">
+      <span class="col-label">Marca / Plano</span>
+      <span class="col-label">Status</span>
+      <span class="col-label">Ciclo</span>
+      <span class="col-label">Prazo</span>
+      <span class="col-label">Progresso</span>
+      <span class="col-label">Ações</span>
+    </div>
+    <div id="jobs-container">
+      <div class="empty-state">
+        Nenhum job registrado ainda.<br>
+        Preencha o briefing de um cliente para iniciar o pipeline.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== VIEW: CHECKLIST ===================== -->
+<div class="view" id="view-checklist">
+  <div class="page-header">
+    <h1>Operação Diária</h1>
+    <p>Checklists de onboarding, entrega e rotina. Reseta diariamente.</p>
+  </div>
+
+  <div class="checklist-grid">
+
+    <div class="checklist-card">
+      <h3>◆ Onboarding (D+0 a D+2)</h3>
+      <div id="cl-onboarding">
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">Enviar contrato + link de pagamento</div></div>
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">Confirmar assinatura e emitir NF em 24h</div></div>
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">Enviar formulário de briefing (Google Forms)</div></div>
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">Briefing preenchido pelo cliente — confirmar recebimento</div></div>
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">Call de alinhamento (20min) — validar referências</div></div>
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">Criar pasta do cliente no Drive com nomenclatura correta</div></div>
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">Registrar briefing no sistema (aba Briefing)</div></div>
+      </div>
+    </div>
+
+    <div class="checklist-card">
+      <h3>◆ Produção (D+3 a D+5)</h3>
+      <div id="cl-producao">
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">Revisão do briefing antes de iniciar</div></div>
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">Geração de imagens — lote 1 (Midjourney / Firefly)</div></div>
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">Seleção e curadoria interna (apenas o melhor vai)</div></div>
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">Edição e composição final</div></div>
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">Revisão própria — padrão Noir antes de enviar</div></div>
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">Nomear arquivos: NOIR_[CLIENTE]_[DATA]_[NUM].jpg</div></div>
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">Organizar pasta por ciclo: /2025-01</div></div>
+      </div>
+    </div>
+
+    <div class="checklist-card">
+      <h3>◆ Entrega (D+6)</h3>
+      <div id="cl-entrega">
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">Gerar link protegido de acesso (Drive / Frame.io)</div></div>
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">Enviar link com instruções de download</div></div>
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">Confirmar recebimento do cliente</div></div>
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">Solicitar NPS informal (satisfação)</div></div>
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">Agendar próximo ciclo (se plano recorrente)</div></div>
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">Atualizar job para "Entregue" no pipeline</div></div>
+      </div>
+    </div>
+
+    <div class="checklist-card">
+      <h3>◆ Rotina Semanal</h3>
+      <div id="cl-semanal">
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">Segunda — 15 DMs frios enviados</div></div>
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">Quarta — follow-up etapas 3–5 do CRM</div></div>
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">Conteúdo: 4 posts + 5 stories/dia publicados</div></div>
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">Revisar receita recorrente vs meta do mês</div></div>
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">Contar leads por etapa — dobrar se etapa 2–3 vazia</div></div>
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">NFs emitidas e pagamentos confirmados</div></div>
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">1 aprendizado registrado (2 linhas)</div></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===================== MODAL DE JOB ===================== -->
+<div class="modal-overlay" id="job-modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <h2 id="modal-title">Job</h2>
+    <div class="modal-detail" id="modal-content"></div>
+  </div>
+</div>
+
+<script>
+// ============ STATE ============
+let jobs = JSON.parse(localStorage.getItem('noir_jobs') || '[]');
+let selectedPlano = '';
+
+const prazosPorPlano = { essential: 7, brand: 5, authority: 3 };
+const valorPorPlano = { essential: 1800, brand: 3500, authority: 5500 };
+
+// ============ NAV ============
+function switchView(id) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('view-' + id).classList.add('active');
+  event.target.classList.add('active');
+  if (id === 'pipeline') renderPipeline();
+}
+
+// ============ FORM ============
+function selectPlano(el, val) {
+  document.querySelectorAll('.plano-card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedPlano = val;
+  document.getElementById('f-plano').value = val;
+}
+
+function toggleRadio(el, groupId) {
+  document.querySelectorAll(`#${groupId} .radio-opt`).forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+function saveBriefing() {
+  const marca = document.getElementById('f-marca').value.trim();
+  if (!marca) { alert('Informe o nome da marca.'); return; }
+  if (!selectedPlano) { alert('Selecione o plano contratado.'); return; }
+
+  const inicio = document.getElementById('f-inicio').value || new Date().toISOString().split('T')[0];
+  const prazo = prazosPorPlano[selectedPlano];
+  const deadline = new Date(inicio);
+  deadline.setDate(deadline.getDate() + prazo);
+
+  const estilo = document.querySelector('#rg-estilo .selected')?.textContent || '';
+  const objetivo = document.querySelector('#rg-objetivo .selected')?.textContent || '';
+
+  const job = {
+    id: Date.now(),
+    marca,
+    responsavel: document.getElementById('f-responsavel').value,
+    whatsapp: document.getElementById('f-whatsapp').value,
+    instagram: document.getElementById('f-instagram').value,
+    nicho: document.getElementById('f-nicho').value,
+    canal: document.getElementById('f-canal').value,
+    plano: selectedPlano,
+    ciclo: parseInt(document.getElementById('f-ciclo').value) || 1,
+    inicio,
+    deadline: deadline.toISOString().split('T')[0],
+    estilo,
+    cores: document.getElementById('f-cores').value,
+    fundo: document.getElementById('f-fundo').value,
+    referencias: document.getElementById('f-referencias').value,
+    produtos: document.getElementById('f-produtos').value,
+    formato: document.getElementById('f-formato').value,
+    objetivo,
+    evitar: document.getElementById('f-evitar').value,
+    entregaCanal: document.getElementById('f-entrega-canal').value,
+    email: document.getElementById('f-email').value,
+    obs: document.getElementById('f-obs').value,
+    status: 'briefing',
+    linkEntrega: '',
+    createdAt: new Date().toISOString()
+  };
+
+  jobs.push(job);
+  localStorage.setItem('noir_jobs', JSON.stringify(jobs));
+
+  document.getElementById('success-banner').classList.add('show');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  setTimeout(() => document.getElementById('success-banner').classList.remove('show'), 5000);
+  clearForm();
+}
+
+function clearForm() {
+  ['f-marca','f-responsavel','f-whatsapp','f-instagram','f-cores','f-referencias',
+   'f-produtos','f-obs','f-email'].forEach(id => document.getElementById(id).value = '');
+  ['f-nicho','f-canal','f-fundo','f-formato','f-entrega-canal'].forEach(id => {
+    document.getElementById(id).selectedIndex = 0;
+  });
+  document.querySelectorAll('.plano-card').forEach(c => c.classList.remove('selected'));
+  document.querySelectorAll('.radio-opt').forEach(o => o.classList.remove('selected'));
+  document.getElementById('f-ciclo').value = '1';
+  document.getElementById('f-inicio').value = '';
+  selectedPlano = '';
+}
+
+// ============ PIPELINE ============
+const statusLabels = {
+  briefing: 'Briefing',
+  producao: 'Produção',
+  revisao: 'Revisão',
+  entregue: 'Entregue',
+  atrasado: 'Atrasado'
+};
+
+const progressMap = { briefing: 20, producao: 55, revisao: 80, entregue: 100 };
+let currentFilter = 'all';
+
+function filterJobs(f, el) {
+  currentFilter = f;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  renderJobs();
+}
+
+function renderPipeline() {
+  const today = new Date().toISOString().split('T')[0];
+  const ativos = jobs.filter(j => j.status !== 'entregue').length;
+  const receita = jobs.filter(j => j.status !== 'entregue')
+    .reduce((s, j) => s + (valorPorPlano[j.plano] || 0), 0);
+  const hoje = jobs.filter(j => j.deadline === today && j.status !== 'entregue').length;
+  const atrasados = jobs.filter(j => j.deadline < today && j.status !== 'entregue').length;
+
+  document.getElementById('stat-ativos').textContent = ativos;
+  document.getElementById('stat-receita').textContent = 'R$' + receita.toLocaleString('pt-BR');
+  document.getElementById('stat-hoje').textContent = hoje;
+  document.getElementById('stat-atrasados').textContent = atrasados;
+
+  renderJobs();
+}
+
+function renderJobs() {
+  const today = new Date().toISOString().split('T')[0];
+  const container = document.getElementById('jobs-container');
+  let filtered = jobs;
+  if (currentFilter !== 'all') filtered = jobs.filter(j => j.status === currentFilter);
+
+  if (filtered.length === 0) {
+    container.innerHTML = `<div class="empty-state">Nenhum job encontrado.</div>`;
+    return;
+  }
+
+  container.innerHTML = filtered.map(job => {
+    const isLate = job.deadline < today && job.status !== 'entregue';
+    const status = isLate ? 'atrasado' : job.status;
+    const badgeClass = `badge-${status}`;
+    const prog = progressMap[job.status] || 0;
+    const planoLabel = job.plano ? job.plano.charAt(0).toUpperCase() + job.plano.slice(1) : '';
+
+    return `
+    <div class="job-row" onclick="openModal(${job.id})">
+      <div>
+        <div class="job-brand">${job.marca}
+          <small>${planoLabel} · Ciclo ${job.ciclo} · ${job.nicho}</small>
+        </div>
+      </div>
+      <div><span class="badge ${badgeClass}">${statusLabels[status] || status}</span></div>
+      <div><span style="font-size:12px;color:var(--white-dim)">${job.ciclo}º ciclo</span></div>
+      <div>
+        <span class="deadline ${isLate ? 'urgent' : 'ok'}">${formatDate(job.deadline)}</span>
+        <div class="progress-bar"><div class="progress-fill" style="width:${prog}%"></div></div>
+      </div>
+      <div><span style="font-size:11px;color:var(--white-dim)">${prog}%</span></div>
+      <div class="job-actions">
+        <button class="action-btn" onclick="event.stopPropagation();advanceStatus(${job.id})">Avançar</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function advanceStatus(id) {
+  const flow = ['briefing', 'producao', 'revisao', 'entregue'];
+  const job = jobs.find(j => j.id === id);
+  if (!job) return;
+  const idx = flow.indexOf(job.status);
+  if (idx < flow.length - 1) job.status = flow[idx + 1];
+  localStorage.setItem('noir_jobs', JSON.stringify(jobs));
+  renderPipeline();
+}
+
+function openModal(id) {
+  const job = jobs.find(j => j.id === id);
+  if (!job) return;
+
+  const flow = [
+    { key: 'briefing', label: 'Briefing recebido' },
+    { key: 'producao', label: 'Em produção' },
+    { key: 'revisao', label: 'Em revisão' },
+    { key: 'entregue', label: 'Entregue ao cliente' }
+  ];
+
+  const flowIdx = flow.findIndex(f => f.key === job.status);
+
+  document.getElementById('modal-title').textContent = job.marca;
+  document.getElementById('modal-content').innerHTML = `
+    <div class="detail-row"><div class="detail-key">Plano</div><div class="detail-val">${job.plano?.toUpperCase()} · Ciclo ${job.ciclo}</div></div>
+    <div class="detail-row"><div class="detail-key">Responsável</div><div class="detail-val">${job.responsavel || '—'}</div></div>
+    <div class="detail-row"><div class="detail-key">WhatsApp</div><div class="detail-val">${job.whatsapp || '—'}</div></div>
+    <div class="detail-row"><div class="detail-key">Nicho</div><div class="detail-val">${job.nicho || '—'}</div></div>
+    <div class="detail-row"><div class="detail-key">Prazo</div><div class="detail-val">${formatDate(job.deadline)}</div></div>
+    <div class="detail-row"><div class="detail-key">Produtos</div><div class="detail-val">${job.produtos || '—'}</div></div>
+    <div class="detail-row"><div class="detail-key">Estilo</div><div class="detail-val">${job.estilo || '—'}</div></div>
+    <div class="detail-row"><div class="detail-key">Referências</div><div class="detail-val">${job.referencias || '—'}</div></div>
+    <div class="detail-row"><div class="detail-key">Evitar</div><div class="detail-val">${job.evitar || '—'}</div></div>
+    <div class="divider"></div>
+    <div style="font-size:10px;letter-spacing:.12em;color:var(--white-muted);text-transform:uppercase;margin-bottom:8px;">Pipeline de Entrega</div>
+    <div class="status-steps">
+      ${flow.map((f, i) => `
+        <div class="step-item ${i < flowIdx ? 'done' : i === flowIdx ? 'current' : ''}" onclick="setStatus(${job.id}, '${f.key}')">
+          <div class="step-dot"></div>
+          <div class="step-label">${f.label}</div>
+        </div>`).join('')}
+    </div>
+    <div class="divider"></div>
+    <div style="font-size:10px;letter-spacing:.12em;color:var(--white-muted);text-transform:uppercase;margin-bottom:8px;">Link de Entrega</div>
+    <div class="link-field">
+      <input type="text" id="modal-link" placeholder="Cole o link do Drive / Frame.io aqui" value="${job.linkEntrega || ''}">
+      <button class="btn-ghost" onclick="saveLink(${job.id})" style="white-space:nowrap;padding:11px 16px;font-size:10px;">Salvar</button>
+    </div>
+  `;
+
+  document.getElementById('job-modal').classList.add('open');
+}
+
+function setStatus(id, status) {
+  const job = jobs.find(j => j.id === id);
+  if (job) {
+    job.status = status;
+    localStorage.setItem('noir_jobs', JSON.stringify(jobs));
+    openModal(id);
+    renderPipeline();
+  }
+}
+
+function saveLink(id) {
+  const job = jobs.find(j => j.id === id);
+  if (job) {
+    job.linkEntrega = document.getElementById('modal-link').value;
+    localStorage.setItem('noir_jobs', JSON.stringify(jobs));
+  }
+}
+
+function closeModal() {
+  document.getElementById('job-modal').classList.remove('open');
+}
+
+document.getElementById('job-modal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+
+// ============ CHECKLIST ============
+function toggleCheck(el) {
+  el.classList.toggle('checked');
+  el.querySelector('.check-box').textContent = el.classList.contains('checked') ? '✓' : '';
+}
+
+// ============ UTILS ============
+function formatDate(dateStr) {
+  if (!dateStr) return '—';
+  const d = new Date(dateStr + 'T12:00:00');
+  return d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
+}
+
+// init date field
+document.getElementById('f-inicio').valueAsDate = new Date();
+</script>
+</body>
+</html>
